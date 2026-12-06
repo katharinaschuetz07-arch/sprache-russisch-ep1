@@ -181,7 +181,7 @@
     header, .wrap, #konfetti { display: none !important; }
     body { background: #fff; }
     #druck { display: block; font-family: 'Segoe UI', system-ui, sans-serif; }
-    .druckseite { break-after: page; page-break-after: always; }
+    .druckseite { break-after: page; page-break-after: always; break-inside: avoid; }
     .druckseite:last-child { page-break-after: auto; }
   }
   .druckkopf {
@@ -192,10 +192,10 @@
   .druckkopf .titel .ru { color: #d52b1e; font-weight: 700; }
   .druckkopf .thema { font-size: 9pt; color: #5b6785; text-align: right; line-height: 1.35; }
   .druckraster {
-    display: grid; grid-template-columns: repeat(5, 33mm); gap: 1.2mm;
+    display: grid; grid-template-columns: repeat(5, 36mm); gap: 1.2mm;
   }
   .druckkarte {
-    width: 33mm; height: 63mm; padding: 4mm 2.5mm 3mm;
+    width: 36mm; height: 60mm; padding: 4mm 3mm 3mm;
     border: 1px dashed #b8c4de; border-radius: 1.5mm;
     display: flex; flex-direction: column; text-align: center; overflow: hidden;
   }

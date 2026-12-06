@@ -181,7 +181,7 @@
     header, .wrap, #konfetti { display: none !important; }
     body { background: #fff; }
     #druck { display: block; font-family: 'Segoe UI', system-ui, sans-serif; }
-    .druckseite { break-after: page; page-break-after: always; break-inside: avoid; }
+    .druckseite { page-break-after: always; }
     .druckseite:last-child { page-break-after: auto; }
   }
   .druckkopf {
@@ -192,10 +192,10 @@
   .druckkopf .titel .ru { color: #d52b1e; font-weight: 700; }
   .druckkopf .thema { font-size: 9pt; color: #5b6785; text-align: right; line-height: 1.35; }
   .druckraster {
-    display: grid; grid-template-columns: repeat(5, 36mm); gap: 1.2mm;
+    display: grid; grid-template-columns: repeat(5, 35mm); gap: 1.2mm;
   }
   .druckkarte {
-    width: 36mm; height: 60mm; padding: 4mm 3mm 3mm;
+    width: 35mm; height: 60mm; padding: 4mm 3mm 3mm;
     border: 1px dashed #b8c4de; border-radius: 1.5mm;
     display: flex; flex-direction: column; text-align: center; overflow: hidden;
   }
@@ -720,7 +720,7 @@ function druckeHTB() {
   d.innerHTML = html;
   // Hinweis anzeigen (in der Canvas-Vorschau kann der Druckdialog blockiert sein)
   var toast = document.getElementById("druckToast");
-  toast.textContent = "🖨 HTB-Druckvorlage erstellt: 8 DIN-A4-Seiten à 20 Karten. Öffnet sich der Druckdialog nicht (z. B. in der Vorschau), bitte die App exportieren und im Browser öffnen.";
+  toast.textContent = "🖨 HTB-Druckvorlage erstellt: 8 DIN-A4-Seiten à 20 Karten. Auf dem iPhone bitte einen Moment warten – falls der Druckdialog nicht öffnet, über Teilen → Drucken erneut versuchen.";
   toast.classList.add("sichtbar");
   setTimeout(function(){ toast.classList.remove("sichtbar"); }, 6000);
   try { window.print(); } catch (e) { /* Vorschau blockiert evtl. den Druck */ }

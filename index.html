@@ -182,9 +182,9 @@
   .druck-navi .ja { background: linear-gradient(90deg, #0039a6, #d52b1e); color: #fff; }
   .druck-navi .nein { border: 1.5px solid #d8e0f0; background: #fff; color: #0039a6; }
   @media screen {
-    #druck .druckseite { width: 190mm; min-height: 283mm; background: #fff; margin: 0 auto 16px; padding: 7mm 10mm; box-sizing: border-box; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
+    #druck .druckseite { width: 190mm; min-height: 270mm; background: #fff; margin: 0 auto 16px; padding: 7mm 10mm; box-sizing: border-box; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
   }
-  @page { size: A4; margin: 6mm; }
+  @page { size: A4; margin: 4mm; }
   @media print {
     header, .wrap, #konfetti { display: none !important; }
     body { background: #fff; }
@@ -205,7 +205,7 @@
     display: grid; grid-template-columns: repeat(5, 33mm); gap: 0;
   }
   .druckkarte {
-    width: 33mm; height: 66mm; padding: 4mm 3mm 3mm;
+    width: 33mm; height: 64mm; padding: 4mm 3mm 3mm;
     border: 0.3px solid #b8c4de; border-radius: 0;
     display: flex; flex-direction: column; text-align: center; overflow: hidden;
   }
@@ -228,7 +228,7 @@
   <div class="flagge"></div>
   <div class="kopf">
     <button id="epKnopf" class="ep" title="Ella Pinorella">EP</button>
-    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.10</small></h1>
+    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.11</small></h1>
     <button id="btnStart">Startseite</button>
   </div>
 </header>
@@ -704,7 +704,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".modal .zu"), function(b
 Array.prototype.forEach.call(document.querySelectorAll(".modal-schirm"), function(m) {
   m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("offen"); });
 });
-// ==== HTB-Druck: alle 160 Karten, 20 pro A4-Seite (5×4, 33×66 mm, Vollraster ohne Zwischenraum) ====
+// ==== HTB-Druck: alle 160 Karten, 20 pro A4-Seite (5×4, 33×64 mm, Vollraster ohne Zwischenraum) ====
 function druckeHTB() {
   var d = document.getElementById("druck");
   var html = "";

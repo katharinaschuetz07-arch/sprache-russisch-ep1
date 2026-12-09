@@ -182,7 +182,7 @@
   .druck-navi .ja { background: linear-gradient(90deg, #0039a6, #d52b1e); color: #fff; }
   .druck-navi .nein { border: 1.5px solid #d8e0f0; background: #fff; color: #0039a6; }
   @media screen {
-    #druck .druckseite { width: 190mm; min-height: 277mm; background: #fff; margin: 0 auto 16px; padding: 10mm; box-sizing: border-box; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
+    #druck .druckseite { width: 190mm; min-height: 283mm; background: #fff; margin: 0 auto 16px; padding: 7mm 10mm; box-sizing: border-box; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
   }
   @page { size: A4; margin: 10mm; }
   @media print {
@@ -195,18 +195,18 @@
   }
   .druckkopf {
     display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 2.5px solid #0039a6; padding-bottom: 3px; margin-bottom: 4px;
-    height: 9mm; overflow: hidden;   /* feste Höhe: Kopf kann nie wachsen und eine Seite überlaufen lassen */
+    border-bottom: 2px solid #0039a6; padding-bottom: 2px; margin-bottom: 2px;
+    height: 7.5mm; overflow: hidden;   /* feste Höhe: Kopf kann nie wachsen und eine Seite überlaufen lassen */
   }
   .druckkopf .titel { font-size: 13pt; font-weight: 800; color: #0039a6; }
   .druckkopf .titel .ru { color: #d52b1e; font-weight: 700; }
-  .druckkopf .thema { font-size: 9pt; color: #5b6785; text-align: right; line-height: 1.35; }
+  .druckkopf .thema { font-size: 8pt; color: #5b6785; text-align: right; line-height: 1.25; }
   .druckraster {
-    display: grid; grid-template-columns: repeat(5, 35mm); gap: 1.2mm;
+    display: grid; grid-template-columns: repeat(5, 33mm); gap: 0;
   }
   .druckkarte {
-    width: 35mm; height: 60mm; padding: 4mm 3mm 3mm;
-    border: 1px dashed #b8c4de; border-radius: 1.5mm;
+    width: 33mm; height: 66mm; padding: 4mm 3mm 3mm;
+    border: 0.3px solid #b8c4de; border-radius: 0;
     display: flex; flex-direction: column; text-align: center; overflow: hidden;
   }
   .druckkarte .kpf { font-size: 5.5pt; font-weight: 700; letter-spacing: 1px; color: #8b95ab;
@@ -220,7 +220,7 @@
     content: ""; display: block; width: 12mm; height: 0.6mm;
     margin: 0 auto 0.8mm; background: linear-gradient(90deg, #0039a6 50%, #d52b1e 50%);
   }
-  .druckfuss { margin-top: 3px; font-size: 7pt; color: #8b95ab; text-align: center; height: 3.5mm; overflow: hidden; }
+  .druckfuss { margin-top: 1px; font-size: 7pt; color: #8b95ab; text-align: center; height: 3mm; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -228,7 +228,7 @@
   <div class="flagge"></div>
   <div class="kopf">
     <button id="epKnopf" class="ep" title="Ella Pinorella">EP</button>
-    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.7</small></h1>
+    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.9</small></h1>
     <button id="btnStart">Startseite</button>
   </div>
 </header>
@@ -704,7 +704,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".modal .zu"), function(b
 Array.prototype.forEach.call(document.querySelectorAll(".modal-schirm"), function(m) {
   m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("offen"); });
 });
-// ==== HTB-Druck: alle 160 Karten, 20 pro A4-Seite (5×4, 33×60 mm) ====
+// ==== HTB-Druck: alle 160 Karten, 20 pro A4-Seite (5×4, 33×66 mm, Vollraster ohne Zwischenraum) ====
 function druckeHTB() {
   var d = document.getElementById("druck");
   var html = "";
@@ -724,7 +724,7 @@ function druckeHTB() {
         n++;
       });
       while (teil.length < 20) { html += '<div class="druckkarte"></div>'; teil.push(null); }
-      html += '</div><div class="druckfuss">Für Skadi · Ein Geschenk von Katharina · Schneiden entlang der gestrichelten Linien</div></div>';
+      html += '</div><div class="druckfuss">Für Skadi · Ein Geschenk von Katharina · Einmal durchschneiden entlang der feinen Linien</div></div>';
     }
   });
   d.innerHTML = '<div class="druck-navi"><button class="ja" id="jetztDrucken">🖨 Jetzt drucken</button><button class="nein" id="druckSchliessen">Schließen, ohne zu drucken</button></div>' + html;

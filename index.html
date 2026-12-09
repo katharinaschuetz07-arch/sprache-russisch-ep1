@@ -184,7 +184,7 @@
   @media screen {
     #druck .druckseite { width: 190mm; min-height: 283mm; background: #fff; margin: 0 auto 16px; padding: 7mm 10mm; box-sizing: border-box; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
   }
-  @page { size: A4; margin: 10mm; }
+  @page { size: A4; margin: 6mm; }
   @media print {
     header, .wrap, #konfetti { display: none !important; }
     body { background: #fff; }
@@ -228,7 +228,7 @@
   <div class="flagge"></div>
   <div class="kopf">
     <button id="epKnopf" class="ep" title="Ella Pinorella">EP</button>
-    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.9</small></h1>
+    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.10</small></h1>
     <button id="btnStart">Startseite</button>
   </div>
 </header>
@@ -713,10 +713,7 @@ function druckeHTB() {
   THEMEN.forEach(function(t) {
     for (var i = 0; i < t.karten.length; i += 20) {
       var teil = t.karten.slice(i, i + 20);
-      html += '<div class="druckseite"><div class="druckkopf">' +
-        '<div class="titel">🇷🇺 Russisch Lern-App <span class="ru">· Русский для Скади</span></div>' +
-        '<div class="thema">' + t.ico + ' ' + t.de + ' · ' + t.ru + '<br>Karten ' + (n + 1) + '–' + (n + teil.length) + ' von ' + gesamt + '</div></div>' +
-        '<div class="druckraster">';
+      html += '<div class="druckseite"><div class="druckraster">';
       teil.forEach(function(k) {
         html += '<div class="druckkarte"><div class="kpf">Русский · Deutsch</div><div class="ru">' + k[0] +
           '</div><div class="lat">' + k[1] + '</div><div class="strich"></div><div class="de">' + k[2] +
@@ -724,7 +721,7 @@ function druckeHTB() {
         n++;
       });
       while (teil.length < 20) { html += '<div class="druckkarte"></div>'; teil.push(null); }
-      html += '</div><div class="druckfuss">Für Skadi · Ein Geschenk von Katharina · Einmal durchschneiden entlang der feinen Linien</div></div>';
+      html += '</div></div>';
     }
   });
   d.innerHTML = '<div class="druck-navi"><button class="ja" id="jetztDrucken">🖨 Jetzt drucken</button><button class="nein" id="druckSchliessen">Schließen, ohne zu drucken</button></div>' + html;

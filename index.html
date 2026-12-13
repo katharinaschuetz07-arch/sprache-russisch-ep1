@@ -134,6 +134,27 @@
   .ergebnis .hinweis { font-size: .78rem; color: var(--grau); line-height: 1.5; margin-top: 10px; }
   .ergebnis button { margin-top: 16px; border: 2px solid var(--blau); background: #fff; color: var(--blau); border-radius: 999px; padding: 10px 22px; font-weight: 700; cursor: pointer; }
 
+  /* Seite 1: Coverseite */
+  .cover { text-align: center; margin: 12px auto 12px; padding: 46px 18px 34px; border-radius: 16px;
+    background: linear-gradient(160deg, #eef3fb 0%, #ffffff 45%, #fdeeee 100%);
+    border: 1.5px solid var(--rand); position: relative; overflow: hidden; cursor: pointer;
+    min-height: 76vh; display: flex; flex-direction: column; justify-content: center; }
+  .cover .band { height: 5px; width: 100%; position: absolute; top: 0; left: 0;
+    background: linear-gradient(180deg, #ffffff 0 33.33%, var(--blau) 33.33% 66.66%, var(--rot) 66.66% 100%); }
+  .cover .band.unten { top: auto; bottom: 0; }
+  .cover-flag { font-size: 3.4rem; margin-top: 4px; line-height: 1; }
+  .cover h2 { font-size: 2.4rem; color: var(--blau); letter-spacing: .5px; margin: 8px 0 0; font-weight: 800; line-height: 1.12; }
+  .cover h2.lz { color: var(--rot); margin-top: 2px; }
+  .ep-badge { display: inline-block; margin: 14px auto 0; padding: 5px 16px; border-radius: 999px;
+    background: var(--blau); color: #fff; font-size: .82rem; font-weight: 800; letter-spacing: 1px;
+    border: 2px solid #fff; box-shadow: 0 0 0 2px var(--rot); }
+  .cover .unter { font-size: 1.25rem; color: var(--ink); font-weight: 600; font-style: italic; margin-top: 14px; }
+  .cover .arc { margin-top: 26px; font-size: .78rem; color: var(--blau); font-weight: 700; letter-spacing: .5px; }
+  .cover .drei { font-size: .7rem; color: var(--rot); font-weight: 600; margin-top: 4px; }
+  .cover-motto { text-align: center; margin-top: 26px; font-size: .76rem; color: var(--grau); }
+  .cover-copyright { text-align: center; margin-top: 8px; font-size: .68rem; color: var(--grau); letter-spacing: .5px; }
+  .kopf h1 { cursor: pointer; }
+
   /* Footer: Impressum · ARC(E)ANA-Bändel · Datenschutz */
   footer { font-size: .68rem; color: var(--grau); padding: 10px 10px 14px; margin-top: 8px; }
   .fusszeile { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; max-width: 900px; margin: 0 auto; }
@@ -184,7 +205,7 @@
   @media screen {
     #druck .druckseite { width: 190mm; min-height: 258mm; background: #fff; margin: 0 auto 16px; padding: 7mm 10mm; box-sizing: border-box; box-shadow: 0 4px 18px rgba(0,0,0,.28); }
   }
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 20mm; }
   @media print {
     header, .wrap, #konfetti { display: none !important; }
     body { background: #fff; }
@@ -228,14 +249,31 @@
   <div class="flagge"></div>
   <div class="kopf">
     <button id="epKnopf" class="ep" title="Ella Pinorella">EP</button>
-    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.14</small></h1>
-    <button id="btnStart">Startseite</button>
+    <h1>Russisch Lern-App 🇷🇺<small>Russki dla Skadi · Für Skadi<br>Version 2.3.4</small></h1>
+    <button id="btnStart">Menü</button>
   </div>
 </header>
 
 <div class="wrap">
-  <!-- Startseite -->
-  <section class="seite aktiv" id="s-start">
+  <!-- Seite 1: Coverseite (Deckblatt) -->
+  <section class="seite aktiv" id="s-cover">
+    <div class="cover">
+      <div class="band"></div>
+      <div class="cover-flag">🇷🇺</div>
+      <h2>Russisch</h2>
+      <h2 class="lz">Lern-App</h2>
+      <div class="ep-badge">EP1</div>
+      <div class="unter">Русский для тебя · Für Skadi</div>
+      <div class="arc">ARC(E)ANA-Lernmethode</div>
+      <div class="drei">entdecken · entwickeln · erschaffen</div>
+      <div class="cover-motto">Повторение — мать учения<br>Übung macht den Meister</div>
+      <div class="cover-copyright">© Dezember 2026</div>
+      <div class="band unten"></div>
+    </div>
+  </section>
+
+  <!-- Seite 2: Menüseite mit den Kacheln -->
+  <section class="seite" id="s-start">
     <div class="start" id="startgrid"></div>
     <footer>
       <div class="arc-panel" id="arcPanel">
@@ -247,9 +285,6 @@
         <button id="btnDatenschutz">Datenschutz</button>
       </div>
       <div style="text-align:center; font-size:.6rem; color:var(--grau); margin-top:6px;">© 2026</div>
-      <div style="text-align:center; margin-top:10px; font-size:.62rem;">
-        Повторение — мать учения · Übung macht den Meister
-      </div>
     </footer>
   </section>
 
@@ -506,6 +541,8 @@ function zeige(id) {
   window.scrollTo(0, 0);
 }
 document.getElementById("btnStart").addEventListener("click", function(){ zeige("s-start"); });
+document.querySelector(".kopf h1").addEventListener("click", function(){ zeige("s-cover"); });
+document.getElementById("s-cover").addEventListener("click", function(){ zeige("s-start"); });
 
 // ==== Startseite bauen (8 Kacheln) ====
 var grid = document.getElementById("startgrid");
